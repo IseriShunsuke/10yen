@@ -20,7 +20,7 @@ void Coin::Initialize(Model* model, Camera* camera, const Vector3& position)
 
 	model_ = model;
 
-	gravity_ = 0.1f;
+	gravity_ = 0.4f;
 
 	isHit = false;
 	isHit2 = false;
@@ -30,11 +30,18 @@ void Coin::Initialize(Model* model, Camera* camera, const Vector3& position)
 
 	isFinish = false;
 	isClear = false;
+
+	isPhysicalReflection_ = false;
+	reflectionPower = 0.0f;
+	restitution = 0.1f;
+
+	previousInput = false;
+	nowInput = false;
+
 }
 
 void Coin::Update()
 {
-
 	if (isHit || isHit2 || isHit3 || isHit4 || isHit5)
 	{
 		hitStage_ = true;
@@ -58,15 +65,37 @@ void Coin::Update()
 	{
 		worldTransform_.translation_.x = -20.0f;
 		hitWall_ = true;
+
+		
+
+		if (!hitStage_)
+		{
+			isPhysicalReflection_ = true;
+			reflectionPower = shotPower_;
+			reflectionPower = -reflectionPower * restitution;
+		}
 	}
 	else if (worldTransform_.translation_.x > 10.0f)
 	{
 		worldTransform_.translation_.x = 10.0f;
 		hitWall_ = true;
+
+		if (!hitStage_)
+		{
+			isPhysicalReflection_ = true;
+			reflectionPower = shotPower_;
+			reflectionPower = -reflectionPower * restitution;
+		}
 	}
 	else
 	{
 		hitWall_ = false;
+		
+	}
+
+	if (hitStage_ && hitWall_)
+	{
+		isPhysicalReflection_ = false;
 	}
 
 	if (hitPower_ == 0)
@@ -83,7 +112,13 @@ void Coin::MoveCoin()
 	if (!isClear)
 	{
 
+		
+
+
+
 		if (Input::GetInstance()->PushKey(DIK_A)) {
+			previousInput = previousInput;
+			nowInput = true;
 
 			hitPower_ -= 0.01f;
 			if (hitPower_ <= -1.0f)
@@ -93,32 +128,36 @@ void Coin::MoveCoin()
 
 		}
 		else if (Input::GetInstance()->PushKey(DIK_D)) {
-
+			previousInput = previousInput;
+			nowInput = true;
 
 			hitPower_ += 0.01f;
 			if (hitPower_ >= 1.0f)
 			{
 				hitPower_ = 1.0f;
 			}
-
+			previousInput = true;
+		}
+		else if (previousInput && !nowInput)
+		{
+			shotPower_ = hitPower_;
+			
+				shot_ = true;
 		}
 		else
 		{
-			shotPower_ = hitPower_;
-			if (shotPower_ != 0.0f)
-			{
-				shot_ = true;
-
-			}
-			else
-			{
-				hitPower_ = 0.0f;
-			}
+			previousInput = previousInput;
+			nowInput = false;
+			
 
 		}
 
 		if (shot_)
 		{
+			if (isPhysicalReflection_)
+			{
+				shotPower_ = reflectionPower;
+			}
 
 			worldTransform_.translation_.x += shotPower_ * 1.0f;
 			if (shotPower_ > 0.0f)
@@ -189,6 +228,28 @@ void Coin::HitStage(float angle)
 	{
 		worldTransform_.translation_.y -= dir.y * speed;
 	}
+
+	// // ステージの接線方向
+	//Vector2 tangent = {
+	//	std::cos(angle),
+	//	std::sin(angle)
+	//};
+
+	//// ステージの法線方向
+	//Vector2 normal = {
+	//	-std::sin(angle),
+	//	 std::cos(angle)
+	//};
+
+	//// 滑る速度
+	//float slideSpeed = 0.1f;
+
+	//// 接線方向に移動
+	//worldTransform_.translation_.x -= tangent.x * slideSpeed;
+	//if (!hitStage_)
+	//{
+	//	worldTransform_.translation_.y -= tangent.y * slideSpeed;
+	//}
 }
 
 void Coin::GravityFall()
@@ -219,7 +280,7 @@ void Coin::Collision(WorldTransform* stage1, WorldTransform* stage2, WorldTransf
 	}														//									//
 	else if (isHit2)										//									//
 	{														//									//
-		HitStage(stage4->rotation_.z);						//									//
+		HitStage(stage2->rotation_.z);						//									//
 	}														//									//
 	else if (isHit3)										//									//
 	{														//				計算はcoin.cpp		//
