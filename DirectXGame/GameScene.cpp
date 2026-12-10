@@ -38,7 +38,7 @@ void GameScene::Initialize()
 
 	//10円
 	yenModel_ = Model::CreateFromOBJ("coin");
-	coin_.Initialize(yenModel_, &camera_, { 6.0f,-40.0f,0.0f });//スタートは x = -3.0f, y = 16.0f
+	coin_.Initialize(yenModel_, &camera_, { -3.0f,16.0f,0.0f });//スタートは x = -3.0f, y = 16.0f
 	yenPosition_ = { 0.0f,0.0f,0.0f };
 	yenRotation_ = { 0.0f,0.0f,0.0f };
 
@@ -99,26 +99,26 @@ void GameScene::Update()
 
 	coin_.MoveCoin();
 
-	// 確率で発生
-	if (rand() % 20 == 0) {
-		// 発生位置は乱数
-		Vector3 position = { distribution(randomEngine) * 30.0f + camera_.translation_.x, distribution(randomEngine) * 20.0f + camera_.translation_.y, 1.45f };
-		// パーティクルの生成
-		ParticleBorn(position);
-	}
-	// パーティクルの更新
-	for (Particle* particle : particles_) {
-		particle->Update();
-	}
+	//// 確率で発生
+	//if (rand() % 20 == 0) {
+	//	// 発生位置は乱数
+	//	Vector3 position = { distribution(randomEngine) * 30.0f + camera_.translation_.x, distribution(randomEngine) * 20.0f + camera_.translation_.y, 1.45f };
+	//	// パーティクルの生成
+	//	ParticleBorn(position);
+	//}
+	//// パーティクルの更新
+	//for (Particle* particle : particles_) {
+	//	particle->Update();
+	//}
 
-	// 終了フラグの立ったパーティクルを削除
-	particles_.remove_if([](Particle* particle) {
-		if (particle->IsFinished() == true) {
-			delete particle;
-			return true;
-		}
-		return false;
-		});
+	//// 終了フラグの立ったパーティクルを削除
+	//particles_.remove_if([](Particle* particle) {
+	//	if (particle->IsFinished() == true) {
+	//		delete particle;
+	//		return true;
+	//	}
+	//	return false;
+	//	});
 
 
 	camera_.translation_.y = yenPosition_.y;
@@ -217,9 +217,9 @@ void GameScene::Draw()
 	goalModel_->Draw(goalTransform, camera_);
 	haikeiModel_->Draw(haikeiTransform, camera_);
 
-	for (Particle* particle : particles_) {
+	/*for (Particle* particle : particles_) {
 		particle->Draw(camera_);
-	}
+	}*/
 
 	Sprite::PreDraw();
 
@@ -235,30 +235,30 @@ void GameScene::Draw()
 }
 
 // パーティクルの発生
-void GameScene::ParticleBorn(Vector3 position) {
-	// パーティクルの生成
-	for (int i = 0; i < 150; i++) {
-		// 生成
-		Particle* particle = new Particle();
-		// 位置
-		// Vector3 position = { 0.0, 0.0f, 0.0f };
-		// 移動量
-		Vector3 velocity = { distribution(randomEngine), distribution(randomEngine), 0 };
-
-		normalize(velocity);
-		velocity.x *= distribution(randomEngine);
-		velocity.y *= distribution(randomEngine);
-		velocity.z *= distribution(randomEngine);
-
-		velocity.x *= 0.1f;
-		velocity.y *= 0.1f;
-		velocity.z *= 0.1f;
-		// 初期化
-		particle->Initialize(modelParticle_, position, velocity);
-		// リストに追加
-		particles_.push_back(particle);
-	}
-}
+//void GameScene::ParticleBorn(Vector3 position) {
+//	// パーティクルの生成
+//	for (int i = 0; i < 150; i++) {
+//		// 生成
+//		Particle* particle = new Particle();
+//		// 位置
+//		// Vector3 position = { 0.0, 0.0f, 0.0f };
+//		// 移動量
+//		Vector3 velocity = { distribution(randomEngine), distribution(randomEngine), 0 };
+//
+//		normalize(velocity);
+//		velocity.x *= distribution(randomEngine);
+//		velocity.y *= distribution(randomEngine);
+//		velocity.z *= distribution(randomEngine);
+//
+//		velocity.x *= 0.1f;
+//		velocity.y *= 0.1f;
+//		velocity.z *= 0.1f;
+//		// 初期化
+//		particle->Initialize(modelParticle_, position, velocity);
+//		// リストに追加
+//		particles_.push_back(particle);
+//	}
+//}
 
 Vector3 GameScene::normalize(Vector3 v)
 {

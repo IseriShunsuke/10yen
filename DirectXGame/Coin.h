@@ -48,6 +48,9 @@ private:
 	float hitPower_ = 0.0f;
 	float shotPower_ = 0.0f;
 
+	bool previousInput;
+	bool nowInput;
+
 	//当たり判定
 	bool isHit;
 	bool isHit2;
@@ -56,10 +59,16 @@ private:
 	bool isHit5;
 	HitBox hitBox_;
 
+	//反射
+	float reflectionPower;
+	bool isPhysicalReflection_;
+	float restitution; // 反発係数
+
 
 	bool shot_;
 	bool hitWall_;
 	bool hitStage_;
+	
 
 
 	bool isClear;
