@@ -30,3 +30,13 @@ void GameOver::Draw()
 	spriteTitle_->Draw();
 	Sprite::PostDraw();
 }
+
+SceneType GameOver::GetNextScene()
+{
+	if (GetFinish())
+	{
+		return SceneType::Title;
+	}
+
+	return SceneType::None;
+}

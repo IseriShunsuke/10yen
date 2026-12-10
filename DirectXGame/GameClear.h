@@ -1,16 +1,19 @@
 #pragma once
 #include "KamataEngine.h"
+#include "IScene.h"
 
-class GameClear
+class GameClear : public IScene
 {
 public:
-	~GameClear();
+	~GameClear()override;
 
-	void Initialize();
+	void Initialize()override;
 
-	void Update();
+	void Update()override;
 
-	void Draw();
+	void Draw()override;
+
+	SceneType GetNextScene() override;
 
 	bool GetFinish() { return isFinish; }
 private:
