@@ -2,8 +2,9 @@
 #include "KamataEngine.h"
 #include "Coin.h"
 #include "Fade.h"
+#include "IScene.h"
 
-class TitleScene
+class TitleScene : public IScene
 {
 public:
 	enum class Phase {
@@ -12,15 +13,17 @@ public:
 		kFadeOut,
 	};
 
-	~TitleScene();
+	~TitleScene() override;
 
-	void Initialize();
+	void Initialize() override;
 
-	void Update();
+	void Update() override;
 
-	void Draw();
+	void Draw() override;
 
 	bool GetFinish() { return isFinish; }
+
+	SceneType GetNextScene() override;
 private:
 
 	Fade* fade_ = nullptr;

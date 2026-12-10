@@ -268,3 +268,17 @@ Vector3 GameScene::normalize(Vector3 v)
 	result.z = v.z / static_cast<float>(sqrt(v.x * v.x + v.y * v.y + v.z * v.z));
 	return result;
 }
+
+SceneType GameScene::GetNextScene()
+{
+	if (GetClear())
+	{
+		return SceneType::GameClear;
+	}
+	else if (GetOver())
+	{
+		return SceneType::GameOver;
+	}
+
+	return SceneType::None;
+}

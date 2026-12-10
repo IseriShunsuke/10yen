@@ -68,3 +68,13 @@ void GameClear::Draw()
 
 	Sprite::PostDraw();
 }
+
+SceneType GameClear::GetNextScene()
+{
+	if (GetFinish())
+	{
+		return SceneType::Title;
+	}
+
+	return SceneType::None;
+}

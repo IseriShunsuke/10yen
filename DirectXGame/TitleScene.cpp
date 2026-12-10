@@ -128,6 +128,7 @@ void TitleScene::Update()
 	fade_->SetPosition({ cameraPosition.x,cameraPosition.y ,cameraPosition.z });
 	
 
+
 	
 	coin_.Update();
 	
@@ -236,4 +237,15 @@ void TitleScene::Draw()
 
 	}
 	Sprite::PostDraw();
+}
+
+
+SceneType TitleScene::GetNextScene()
+{
+	if (GetFinish())
+	{
+		return SceneType::Game;
+	}
+
+	return SceneType::None;
 }

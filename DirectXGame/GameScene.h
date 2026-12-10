@@ -4,20 +4,23 @@
 #include"HitBox.h"
 #include "Stage.h"
 #include "Particle.h"
+#include "IScene.h"
 
 
-class GameScene
+class GameScene : public IScene
 {
 public:
 	~GameScene();
 
-	void Initialize();
+	void Initialize() override;
 
-	void Update();
+	void Update() override;
 
-	void Draw();
+	void Draw() override;
 
 	void AllCollision();
+
+	SceneType GetNextScene() override;
 
 	
 
